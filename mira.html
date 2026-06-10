@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIRA AI 分享演示文稿</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@500;700;900&display=swap');
+
+        :root {
+            --mira-blue: #3b82f6;
+            --mira-purple: #8b5cf6;
+            --mira-cyan: #22d3ee;
+            --mira-green: #22c55e;
+            --mira-ink: #172033;
+            --mira-soft: #f8fafc;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+            background-color: var(--mira-soft);
+            color: #1e293b;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            letter-spacing: 0.01em;
+            text-rendering: geometricPrecision;
+            -webkit-font-smoothing: antialiased;
+            font-feature-settings: "palt";
+        }
+
+        h1, h2, h3, .brand-word, .serif {
+            font-family: 'Noto Serif SC', 'Noto Sans SC', 'PingFang SC', serif;
+            color: var(--mira-ink);
+            letter-spacing: 0;
+        }
+
+        p, li, span { line-height: 1.65; }
+        strong { font-weight: 800; }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--mira-blue) 0%, var(--mira-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-purple {
+            background: linear-gradient(135deg, var(--mira-purple) 0%, #d946ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(59, 130, 246, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.035) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(82px);
+            opacity: 0.54;
+            z-index: 0;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .orb-1 { background: #dbeafe; width: 560px; height: 560px; top: -140px; left: -120px; animation-delay: 0s; }
+        .orb-2 { background: #f3e8ff; width: 520px; height: 520px; right: -110px; bottom: -150px; animation-delay: -5s; }
+        .orb-3 { background: #ccfbf1; width: 340px; height: 340px; left: 46%; bottom: -180px; animation-delay: -2s; opacity: 0.32; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(28px, 46px) scale(1.06); }
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            opacity: 0;
+            visibility: hidden;
+            overflow: hidden;
+            transition: opacity 0.58s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(2rem, 5vw, 4rem);
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        .animate-item {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active .animate-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+        .delay-500 { transition-delay: 500ms; }
+        .delay-600 { transition-delay: 600ms; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 24px 54px -28px rgba(15, 23, 42, 0.22), 0 0 16px rgba(59, 130, 246, 0.06);
+            border-radius: 1.5rem;
+        }
+
+        .brand-chip {
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 18px 42px -24px rgba(37, 99, 235, 0.46);
+        }
+
+        .mira-logo {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: inherit;
+        }
+
+        .mira-icon {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.8rem;
+            padding: 0.12rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.18), rgba(139, 92, 246, 0.18));
+            box-shadow: 0 12px 28px -18px rgba(59, 130, 246, 0.8);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .hero-logo {
+            width: clamp(7rem, 14vw, 10.5rem);
+            height: clamp(7rem, 14vw, 10.5rem);
+            border-radius: clamp(1.5rem, 3vw, 2.5rem);
+            padding: 0.35rem;
+            margin: 0 auto 1.4rem;
+            background: linear-gradient(135deg, #dbeafe, #f3e8ff);
+            box-shadow: 0 30px 70px -30px rgba(59, 130, 246, 0.65);
+            overflow: hidden;
+        }
+
+        .speaker-card {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.82rem 1.35rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow: 0 16px 36px -28px rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(18px);
+        }
+
+        .speaker-card .label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            color: #94a3b8;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .speaker-card .name {
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: 0.04em;
+            line-height: 1.35;
+        }
+
+        .wechat-icon {
+            width: clamp(3.7rem, 7vw, 5.4rem);
+            height: clamp(3.7rem, 7vw, 5.4rem);
+            border-radius: 1.25rem;
+            background: linear-gradient(135deg, #2bd46f, #17b957);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 24px 42px -24px rgba(22, 163, 74, 0.8);
+            position: relative;
+        }
+
+        .badge-99 {
+            position: absolute;
+            right: -0.8rem;
+            top: -0.75rem;
+            min-width: 2.8rem;
+            height: 2rem;
+            padding: 0 0.45rem;
+            background: #ef4444;
+            color: white;
+            border-radius: 999px;
+            border: 3px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.95rem;
+            line-height: 1;
+            box-shadow: 0 14px 30px -16px rgba(239, 68, 68, 0.95);
+        }
+
+        .message-card {
+            background: rgba(255,255,255,0.84);
+            border: 1px solid rgba(226,232,240,0.9);
+            border-radius: 1.15rem;
+            padding: 0.92rem 1rem;
+            box-shadow: 0 16px 36px -28px rgba(15,23,42,0.35);
+        }
+
+        .role-pill {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(226, 232, 240, 0.88);
+            box-shadow: 0 14px 32px -28px rgba(15, 23, 42, 0.35);
+            border-radius: 999px;
+            padding: 0.9rem 1.2rem;
+            font-weight: 800;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .mini-card {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(226, 232, 240, 0.85);
+            border-radius: 1.2rem;
+            padding: 1.1rem 1.25rem;
+            box-shadow: 0 18px 42px -32px rgba(15,23,42,0.32);
+        }
+
+        .speaker-sticker {
+            position: relative;
+            width: min(390px, 32vw);
+            margin-left: auto;
+            isolation: isolate;
+        }
+
+        .speaker-sticker::before {
+            content: '';
+            position: absolute;
+            inset: 6% 3% 2% 7%;
+            border: 0.45rem solid rgba(45, 212, 191, 0.85);
+            border-radius: 46% 54% 50% 50% / 36% 40% 60% 64%;
+            transform: rotate(-3deg);
+            z-index: -1;
+            filter: drop-shadow(0 24px 36px rgba(20, 184, 166, 0.16));
+        }
+
+        .speaker-sticker img {
+            display: block;
+            width: 100%;
+            max-height: min(68vh, 560px);
+            object-fit: contain;
+            filter:
+                drop-shadow(0 0 0.35rem rgba(255,255,255,0.95))
+                drop-shadow(0 28px 34px rgba(15,23,42,0.18));
+        }
+
+        .speaker-sticker .sticker-note {
+            position: absolute;
+            right: -0.35rem;
+            bottom: 1.5rem;
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 999px;
+            padding: 0.62rem 0.9rem;
+            color: #64748b;
+            font-size: 0.78rem;
+            font-weight: 800;
+            box-shadow: 0 18px 34px -26px rgba(15,23,42,0.35);
+            backdrop-filter: blur(14px);
+        }
+
+        .screen-frame {
+            background: #ffffff;
+            border-radius: 1.55rem;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 26px 70px -38px rgba(15, 23, 42, 0.35);
+            padding: 0.8rem;
+            overflow: hidden;
+        }
+
+        .screen-frame img {
+            display: block;
+            width: 100%;
+            max-height: min(48vh, 380px);
+            object-fit: contain;
+            border-radius: 1rem;
+        }
+
+        .compact-screen img {
+            max-height: min(22vh, 165px);
+        }
+
+        .persona-carousel {
+            position: relative;
+            width: 100%;
+            height: min(52vh, 430px);
+            border-radius: 1.1rem;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+
+        .persona-carousel img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 1.1rem;
+            opacity: 0;
+            animation: personaFade 16s infinite;
+        }
+
+        .persona-carousel img:nth-child(1) { animation-delay: 0s; }
+        .persona-carousel img:nth-child(2) { animation-delay: 4s; }
+        .persona-carousel img:nth-child(3) { animation-delay: 8s; }
+        .persona-carousel img:nth-child(4) { animation-delay: 12s; }
+
+        .persona-caption {
+            position: absolute;
+            left: 1rem;
+            bottom: 1rem;
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.84);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 14px 30px -22px rgba(15, 23, 42, 0.55);
+            color: #475569;
+            font-weight: 800;
+            font-size: 0.82rem;
+            backdrop-filter: blur(14px);
+        }
+
+        .carousel-dots {
+            position: absolute;
+            right: 1rem;
+            bottom: 1.15rem;
+            z-index: 2;
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .carousel-dots span {
+            width: 0.48rem;
+            height: 0.48rem;
+            border-radius: 999px;
+            background: rgba(100, 116, 139, 0.35);
+            animation: dotPulse 16s infinite;
+        }
+
+        .carousel-dots span:nth-child(1) { animation-delay: 0s; }
+        .carousel-dots span:nth-child(2) { animation-delay: 4s; }
+        .carousel-dots span:nth-child(3) { animation-delay: 8s; }
+        .carousel-dots span:nth-child(4) { animation-delay: 12s; }
+
+        @keyframes personaFade {
+            0%, 20% { opacity: 1; }
+            25%, 100% { opacity: 0; }
+        }
+
+        @keyframes dotPulse {
+            0%, 20% { background: var(--mira-purple); transform: scale(1.25); }
+            25%, 100% { background: rgba(100, 116, 139, 0.35); transform: scale(1); }
+        }
+
+        .phone-shell {
+            width: min(320px, 30vw);
+            height: min(510px, 56vh);
+            border-radius: 2rem;
+            background: #f8fafc;
+            border: 10px solid #172033;
+            box-shadow: 0 32px 80px -44px rgba(15,23,42,0.8);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-phone {
+            width: min(430px, 37vw);
+            height: min(645px, 82vh);
+            border-radius: 2rem;
+            background: #0f172a;
+            border: 10px solid #172033;
+            box-shadow: 0 34px 88px -42px rgba(15,23,42,0.85);
+            overflow: hidden;
+            position: relative;
+            margin-left: auto;
+        }
+
+        .video-phone video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #020617;
+        }
+
+        .scenario-video-grid {
+            width: min(1120px, 92vw);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(1rem, 2vw, 1.5rem);
+            align-items: stretch;
+            margin: 0 auto;
+        }
+
+        .scenario-video-card {
+            position: relative;
+            height: min(58vh, 430px);
+            border-radius: 1.65rem;
+            background: #020617;
+            border: 0.55rem solid #172033;
+            overflow: hidden;
+            box-shadow: 0 30px 78px -44px rgba(15,23,42,0.85);
+        }
+
+        .scenario-video-card video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #020617;
+        }
+
+        .scenario-video-label {
+            position: absolute;
+            left: 0.9rem;
+            top: 0.9rem;
+            z-index: 2;
+            padding: 0.46rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(226,232,240,0.8);
+            color: #475569;
+            font-size: 0.76rem;
+            font-weight: 900;
+            backdrop-filter: blur(12px);
+        }
+
+        .scenario-mini-grid {
+            width: min(1120px, 92vw);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+            margin: 1rem auto 0;
+        }
+
+        .scenario-mini-card {
+            background: rgba(255,255,255,0.78);
+            border: 1px solid rgba(226,232,240,0.88);
+            border-radius: 1rem;
+            padding: 0.72rem 0.8rem;
+            box-shadow: 0 16px 32px -28px rgba(15,23,42,0.35);
+        }
+
+        .scenario-slide {
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .phone-bar {
+            height: 48px;
+            background: rgba(255,255,255,0.92);
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        .chat-bubble-left {
+            background-color: white;
+            color: #334155;
+            border-radius: 0.55rem 1rem 1rem 1rem;
+            box-shadow: 0 2px 12px rgba(15,23,42,0.07);
+        }
+
+        .chat-bubble-right {
+            background-color: #95ec69;
+            color: #334155;
+            border-radius: 1rem 0.55rem 1rem 1rem;
+            box-shadow: 0 2px 12px rgba(15,23,42,0.07);
+        }
+
+        .timeline-arrow {
+            position: relative;
+        }
+
+        .timeline-arrow::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: clamp(1.2rem, 3vw, 2.4rem);
+            height: 2px;
+            background: linear-gradient(90deg, rgba(59,130,246,0.35), rgba(139,92,246,0.35));
+            transform: translateY(-50%);
+        }
+
+        .timeline-arrow:last-child::after { display: none; }
+
+        .notes { display: none; }
+
+        @media (max-height: 700px) {
+            .slide { padding: 2rem 3rem; }
+            .screen-frame img { max-height: min(42vh, 320px); }
+            .phone-shell { height: min(460px, 54vh); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .orb, .animate-item, .slide { animation: none; transition: none; }
+        }
+    </style>
+</head>
+<body class="w-screen h-screen relative">
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div id="presentation-container" class="relative w-full h-full z-10">
+        <section class="slide active" id="slide-1">
+            <div class="animate-item hero-logo">
+                <img class="mira-logo" src="mira-assets/mira-avatar.jpeg" alt="Mira 产品图标">
+            </div>
+            <h1 class="animate-item delay-100 text-7xl font-black tracking-tight mb-5">
+                <span class="text-gradient">Mira</span>
+            </h1>
+            <h2 class="animate-item delay-200 text-3xl text-slate-500 font-light tracking-wide mb-4">
+                你的 7x24 小时专属微信赛博嘴替
+            </h2>
+            <p class="animate-item delay-300 text-2xl text-slate-600 font-bold mb-8">
+                在微信里替你聊天 + 跟你聊天
+            </p>
+            <div class="animate-item delay-400 w-24 h-1.5 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 mb-7"></div>
+            <div class="animate-item delay-500 speaker-card">
+                <span class="label">Speaker</span>
+                <p class="name">26岁 华中科技大学英语专业 Ceci</p>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-2">
+            <div class="w-full max-w-6xl grid grid-cols-[0.9fr_1.1fr] gap-12 items-center">
+                <div class="animate-item">
+                    <div class="wechat-icon mb-8">
+                        <i class="fa-brands fa-weixin text-5xl"></i>
+                        <div class="badge-99">99+</div>
+                    </div>
+                    <h2 class="text-5xl font-black leading-tight mb-6">今天，你的微信里<br>有多少个 <span class="text-red-500">99+</span>？</h2>
+                    <p class="text-2xl text-slate-500 leading-relaxed">不是消息太多，是“必须回应”的人太多。</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="animate-item delay-100 message-card">
+                        <div class="flex items-center justify-between mb-2"><strong>工作群</strong><span class="badge-99 !static !border-0 !h-7 !min-w-10 !text-xs">99+</span></div>
+                        <p class="text-slate-500 text-sm">收到、好的、没问题。</p>
+                    </div>
+                    <div class="animate-item delay-200 message-card">
+                        <div class="flex items-center justify-between mb-2"><strong>客户咨询</strong><span class="text-red-500 font-black">23</span></div>
+                        <p class="text-slate-500 text-sm">这个多少钱？有什么区别？</p>
+                    </div>
+                    <div class="animate-item delay-300 message-card">
+                        <div class="flex items-center justify-between mb-2"><strong>爸妈</strong><span class="text-red-500 font-black">5</span></div>
+                        <p class="text-slate-500 text-sm">吃饭了吗？最近忙不忙？</p>
+                    </div>
+                    <div class="animate-item delay-400 message-card">
+                        <div class="flex items-center justify-between mb-2"><strong>朋友</strong><span class="text-red-500 font-black">12</span></div>
+                        <p class="text-slate-500 text-sm">在吗？有个事想问你。</p>
+                    </div>
+                    <div class="animate-item delay-500 message-card col-span-2 bg-gradient-to-r from-white to-blue-50">
+                        <p class="text-xl font-bold text-slate-700">微信的红点，正在变成现代人的社交电量表。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-3">
+            <div class="w-full max-w-6xl text-center">
+                <h2 class="animate-item text-5xl font-black mb-5">成年人每天都在微信里换人格</h2>
+                <p class="animate-item delay-100 text-xl text-slate-500 mb-12">每一个角色都要在线，只有真实的自己快没电了。</p>
+                <div class="flex flex-wrap justify-center gap-5 mb-12">
+                    <div class="animate-item delay-100 role-pill">靠谱员工</div>
+                    <div class="animate-item delay-200 role-pill">情绪稳定乙方</div>
+                    <div class="animate-item delay-300 role-pill">乖孩子</div>
+                    <div class="animate-item delay-400 role-pill">懂事朋友</div>
+                    <div class="animate-item delay-500 role-pill">专业客服</div>
+                    <div class="animate-item delay-600 role-pill">合格恋人</div>
+                </div>
+                <div class="animate-item delay-500 glass-card inline-block px-8 py-5">
+                    <p class="text-2xl text-slate-700 font-bold">我们不是不想回复，我们是没有那么多“可分身的自己”。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-4">
+            <div class="w-full max-w-6xl grid grid-cols-[1.12fr_0.88fr] gap-10 items-center">
+                <div>
+                    <div class="animate-item">
+                    <p class="text-sm uppercase tracking-[0.28em] text-blue-500 font-black mb-4">Who am I</p>
+                    <h2 class="text-5xl font-black leading-tight mb-6">一个文科生<br>正在做 AI 产品</h2>
+                    <p class="text-xl text-slate-500 leading-relaxed mb-6">我不是从实验室里走出来的 AI 工程师，而是从真实沟通、内容表达和客户现场里，撞进了 AI 产品的人。</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                    <div class="animate-item delay-100 mini-card"><i class="fa-solid fa-graduation-cap text-blue-500 text-2xl mb-3"></i><strong class="block text-lg">华中科技大学（985高校）</strong><span class="text-slate-500 text-sm">英语专业 / 文科背景</span></div>
+                    <div class="animate-item delay-200 mini-card"><i class="fa-solid fa-microphone-lines text-purple-500 text-2xl mb-3"></i><strong class="block text-lg">二三Talk 主播</strong><span class="text-slate-500 text-sm">长期对话与观察真实的人</span></div>
+                    <div class="animate-item delay-300 mini-card"><i class="fa-solid fa-pen-nib text-pink-500 text-2xl mb-3"></i><strong class="block text-lg">AI自媒体博主</strong><span class="text-slate-500 text-sm">累计粉丝5k+ 点赞收藏5w+（两个账号）</span></div>
+                    <div class="animate-item delay-400 mini-card"><i class="fa-solid fa-briefcase text-emerald-500 text-2xl mb-3"></i><strong class="block text-lg">选调生 / TikTok PM offer</strong><span class="text-slate-500 text-sm">从稳定路径转向产品实践</span></div>
+                    <div class="animate-item delay-500 mini-card col-span-2 bg-gradient-to-r from-blue-50 to-purple-50"><strong class="block text-xl text-gradient mb-1">MiraAI 产品实践者</strong><span class="text-slate-600">从“表达者”走向“产品建造者”。</span></div>
+                    </div>
+                </div>
+                <div class="animate-item delay-200 speaker-sticker">
+                    <img src="mira-assets/ceci-cutout.png" alt="Ceci 人物照片">
+                    <span class="sticker-note">文科生转 AI 产品实践者</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-5">
+            <div class="w-full max-w-4xl glass-card p-12 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-blue-400 to-purple-500"></div>
+                <i class="animate-item fa-solid fa-quote-left text-6xl text-blue-100 absolute top-9 left-10"></i>
+                <div class="relative z-10 pl-6">
+                    <h2 class="animate-item delay-100 text-4xl font-black mb-6">一个 INFJ 的微信困境</h2>
+                    <p class="animate-item delay-200 text-2xl text-slate-500 leading-relaxed italic mb-8">
+                        “总想接住每个人的情绪，<br>总想做最后一个回消息的人。”
+                    </p>
+                    <div class="animate-item delay-300 grid grid-cols-2 gap-4">
+                        <div class="mini-card"><strong class="text-blue-600">高共情</strong><p class="text-slate-500 text-sm mt-1">能感受到别人没说出口的期待</p></div>
+                        <div class="mini-card"><strong class="text-purple-600">低社交电量</strong><p class="text-slate-500 text-sm mt-1">但每天都被迫维持体面在线</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-6">
+            <div class="w-full max-w-6xl grid grid-cols-[1fr_0.9fr] gap-12 items-center">
+                <div>
+                    <h2 class="animate-item text-5xl font-black leading-tight mb-6">过去的微信机器人<br><span class="text-slate-400">解决不了真正的社交压力</span></h2>
+                    <p class="animate-item delay-100 text-xl text-slate-500 leading-relaxed mb-8">它们能“回复”，但会让对方清楚感到：你不是在沟通，你是在敷衍。</p>
+                    <div class="animate-item delay-200 glass-card px-6 py-5 inline-block">
+                        <strong class="text-2xl text-gradient-purple">我们缺的不是自动回复，缺的是体面地在线。</strong>
+                    </div>
+                </div>
+                <div class="animate-item delay-300 phone-shell">
+                    <div class="phone-bar">微信</div>
+                    <div class="p-5 space-y-5">
+                        <div class="flex justify-start">
+                            <div class="chat-bubble-left px-4 py-3 max-w-[78%]">在吗？有个事想问你</div>
+                        </div>
+                        <div class="flex justify-end">
+                            <div class="chat-bubble-right px-4 py-3 max-w-[82%]">您好，我现在不在，有事请留言。</div>
+                        </div>
+                        <div class="bg-red-50 border border-red-100 rounded-2xl p-4 text-sm text-red-500 font-bold">
+                            对方心里：原来你看到了，只是不想理我。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-7">
+            <div class="w-full max-w-5xl text-center">
+                <div class="animate-item hero-logo !w-32 !h-32"><img class="mira-logo" src="mira-assets/mira-avatar.jpeg" alt="Mira 产品图标"></div>
+                <p class="animate-item delay-100 text-sm uppercase tracking-[0.3em] text-blue-500 font-black mb-4">Product Definition</p>
+                <h2 class="animate-item delay-200 text-6xl font-black mb-6"><span class="text-gradient">Mira</span> = 你的微信赛博嘴替</h2>
+                <p class="animate-item delay-300 text-2xl text-slate-500 leading-relaxed mb-10">另一个你，住进微信。替你寒暄、接待、回复、跟进，也替你保留体面。</p>
+                <div class="animate-item delay-400 flex justify-center gap-3 text-sm font-bold text-slate-500">
+                    <span class="bg-white px-4 py-2 rounded-full shadow-sm">寒暄</span>
+                    <span class="bg-white px-4 py-2 rounded-full shadow-sm">客户接待</span>
+                    <span class="bg-white px-4 py-2 rounded-full shadow-sm">情绪安抚</span>
+                    <span class="bg-white px-4 py-2 rounded-full shadow-sm">资料分发</span>
+                    <span class="bg-white px-4 py-2 rounded-full shadow-sm">自动跟进</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-8">
+            <div class="w-full max-w-6xl grid grid-cols-[0.86fr_1.14fr] gap-10 items-center">
+                <div class="animate-item">
+                    <p class="text-sm uppercase tracking-[0.28em] text-purple-500 font-black mb-4">Product Reality</p>
+                    <h2 class="text-5xl font-black leading-tight mb-6">不是一个机器人，<br>而是多个分身</h2>
+                    <p class="text-xl text-slate-500 leading-relaxed mb-8">不同联系人、不同场景、不同回复风格，都可以拥有独立人设。</p>
+                    <div class="grid grid-cols-2 gap-3 text-sm font-bold text-slate-600">
+                        <span class="bg-white px-4 py-3 rounded-xl">女儿cc</span>
+                        <span class="bg-white px-4 py-3 rounded-xl">舔狗cc</span>
+                        <span class="bg-white px-4 py-3 rounded-xl">女友cc</span>
+                        <span class="bg-white px-4 py-3 rounded-xl">牛马cc</span>
+                    </div>
+                </div>
+                <div class="animate-item delay-200 screen-frame">
+                    <div class="persona-carousel" aria-label="Mira 分身配置图片轮播">
+                        <img src="mira-assets/persona-carousel/daughter-cc.png" alt="女儿 cc 分身配置">
+                        <img src="mira-assets/persona-carousel/tiangou-cc.png" alt="舔狗 cc 分身配置">
+                        <img src="mira-assets/persona-carousel/girlfriend-cc.png" alt="女友 cc 分身配置">
+                        <img src="mira-assets/persona-carousel/niuma-cc.png" alt="牛马 cc 分身配置">
+                        <div class="persona-caption"><i class="fa-solid fa-layer-group text-purple-500"></i>4 种分身人设轮播</div>
+                        <div class="carousel-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide scenario-slide" id="slide-12">
+            <div class="w-full">
+                <h2 class="animate-item text-4xl font-black text-center mb-2">你的微信里，可以住进很多个你</h2>
+                <p class="animate-item delay-100 text-lg text-slate-500 text-center mb-4">它们都是你，它们又都不是你。</p>
+                <div class="scenario-video-grid animate-item delay-200">
+                    <div class="scenario-video-card">
+                        <span class="scenario-video-label">亲密关系 / 情绪价值</span>
+                        <video src="mira-assets/wechat-persona-left.mp4" controls autoplay muted loop playsinline preload="auto"></video>
+                    </div>
+                    <div class="scenario-video-card">
+                        <span class="scenario-video-label">微信分身 / 场景化回复</span>
+                        <video src="mira-assets/wechat-persona-right.mp4" controls autoplay muted loop playsinline preload="auto"></video>
+                    </div>
+                </div>
+                <div class="scenario-mini-grid">
+                    <div class="animate-item delay-300 scenario-mini-card"><i class="fa-solid fa-house-chimney text-emerald-500 text-xl mb-1"></i><strong class="block text-base">爸妈</strong><p class="text-slate-500 text-xs">日常关心不掉地上。</p></div>
+                    <div class="animate-item delay-400 scenario-mini-card"><i class="fa-solid fa-heart text-rose-500 text-xl mb-1"></i><strong class="block text-base">伴侣</strong><p class="text-slate-500 text-xs">情绪价值稳定在线。</p></div>
+                    <div class="animate-item delay-500 scenario-mini-card"><i class="fa-solid fa-user-tie text-blue-500 text-xl mb-1"></i><strong class="block text-base">领导</strong><p class="text-slate-500 text-xs">人情世故恰到好处。</p></div>
+                    <div class="animate-item delay-600 scenario-mini-card"><i class="fa-solid fa-headset text-amber-500 text-xl mb-1"></i><strong class="block text-base">客户</strong><p class="text-slate-500 text-xs">重复问题专业接待。</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-13">
+            <div class="w-full max-w-6xl grid grid-cols-[0.82fr_1.18fr] gap-10 items-center">
+                <div class="animate-item">
+                    <p class="text-sm uppercase tracking-[0.28em] text-pink-500 font-black mb-4">Viral Moment</p>
+                    <h2 class="text-5xl font-black leading-tight mb-6">当 Mira 成为<br><span class="text-gradient-purple">专属 AI 恋人</span></h2>
+                    <p class="text-xl text-slate-500 leading-relaxed mb-7">这听起来像一个玩笑，但背后是非常真实的情绪需求：我们渴望被理解，也渴望稳定的回应。</p>
+                    <div class="glass-card px-6 py-4 inline-block">
+                        <p class="text-lg font-bold text-slate-700">右侧是一段 Mira 模拟 AI 男友的真实演示。</p>
+                    </div>
+                </div>
+                <div class="animate-item delay-200 video-phone">
+                    <video src="mira-assets/ai-boyfriend-demo.mp4" controls autoplay muted loop playsinline preload="auto"></video>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-9">
+            <div class="w-full max-w-6xl text-center">
+                <p class="animate-item text-sm uppercase tracking-[0.28em] text-blue-500 font-black mb-4">Core Moat 01</p>
+                <h2 class="animate-item delay-100 text-5xl font-black mb-6">住在微信里，才是真的低迁移成本</h2>
+                <p class="animate-item delay-200 text-xl text-slate-500 mb-12">不换 App，不迁移联系人，不重建沟通场景。用户在哪里，Mira 就在哪里工作。</p>
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="animate-item delay-200 mini-card text-center"><i class="fa-brands fa-weixin text-green-500 text-4xl mb-4"></i><strong class="block text-2xl mb-2">微信原场景</strong><span class="text-slate-500">联系人和对话资产都还在</span></div>
+                    <div class="animate-item delay-300 mini-card text-center"><i class="fa-solid fa-right-left text-blue-500 text-4xl mb-4"></i><strong class="block text-2xl mb-2">无缝接管</strong><span class="text-slate-500">AI 与人工可以切换</span></div>
+                    <div class="animate-item delay-400 mini-card text-center"><i class="fa-solid fa-user-check text-purple-500 text-4xl mb-4"></i><strong class="block text-2xl mb-2">保持体面</strong><span class="text-slate-500">像你本人在认真回应</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-10">
+            <div class="w-full max-w-6xl grid grid-cols-[0.9fr_1.1fr] gap-10 items-center">
+                <div class="animate-item">
+                    <p class="text-sm uppercase tracking-[0.28em] text-cyan-500 font-black mb-4">Core Moat 02</p>
+                    <h2 class="text-5xl font-black leading-tight mb-6">RPA + 视觉识别<br>像真人一样操作微信</h2>
+                    <p class="text-xl text-slate-500 leading-relaxed">不是粗暴 API 机器人，而是识别屏幕、理解消息、生成回复、模拟操作。</p>
+                </div>
+                <div class="animate-item delay-200 grid grid-cols-4 gap-3">
+                    <div class="timeline-arrow mini-card text-center"><i class="fa-solid fa-desktop text-blue-500 text-3xl mb-3"></i><strong>看屏幕</strong></div>
+                    <div class="timeline-arrow mini-card text-center"><i class="fa-solid fa-eye text-cyan-500 text-3xl mb-3"></i><strong>识别消息</strong></div>
+                    <div class="timeline-arrow mini-card text-center"><i class="fa-solid fa-brain text-purple-500 text-3xl mb-3"></i><strong>AI 决策</strong></div>
+                    <div class="mini-card text-center"><i class="fa-solid fa-keyboard text-emerald-500 text-3xl mb-3"></i><strong>自动操作</strong></div>
+                    <div class="screen-frame col-span-4 mt-5">
+                        <img src="mira-assets/v2-04.jpg" alt="Mira 产品截图：自动 RPA 功能">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-11">
+            <div class="w-full max-w-6xl grid grid-cols-[1.05fr_0.95fr] gap-10 items-center">
+                <div class="animate-item screen-frame">
+                    <img src="mira-assets/v2-02.png" alt="Mira 产品截图：知识库管理">
+                </div>
+                <div class="animate-item delay-100">
+                    <p class="text-sm uppercase tracking-[0.28em] text-purple-500 font-black mb-4">Core Moat 03</p>
+                    <h2 class="text-5xl font-black leading-tight mb-6">私有知识库，<br>越喂越像你</h2>
+                    <p class="text-xl text-slate-500 leading-relaxed mb-8">Mira 学的不是互联网平均人格，而是你的资料、口头禅、产品知识和表达习惯。</p>
+                    <div class="grid grid-cols-2 gap-3 text-sm font-bold">
+                        <span class="bg-white px-4 py-3 rounded-xl text-blue-600">口头禅</span>
+                        <span class="bg-white px-4 py-3 rounded-xl text-purple-600">工作资料</span>
+                        <span class="bg-white px-4 py-3 rounded-xl text-emerald-600">产品文档</span>
+                        <span class="bg-white px-4 py-3 rounded-xl text-pink-600">表情偏好</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-14">
+            <div class="w-full max-w-6xl grid grid-cols-[0.92fr_1.08fr] gap-10 items-center">
+                <div class="animate-item">
+                    <p class="text-sm uppercase tracking-[0.28em] text-blue-500 font-black mb-4">Business Scenario</p>
+                    <h2 class="text-5xl font-black leading-tight mb-6">从赛博恋人，<br>到 AI 私域金牌销售</h2>
+                    <p class="text-xl text-slate-500 leading-relaxed">既然能稳定扮演“懂你的人”，自然也能稳定扮演“懂产品的人”。</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="animate-item delay-100 mini-card"><i class="fa-solid fa-moon text-blue-500 text-3xl mb-3"></i><strong class="block text-xl">不知疲倦</strong><span class="text-slate-500 text-sm">7x24 小时接待</span></div>
+                    <div class="animate-item delay-200 mini-card"><i class="fa-solid fa-book-open text-purple-500 text-3xl mb-3"></i><strong class="block text-xl">精通产品</strong><span class="text-slate-500 text-sm">基于知识库回答</span></div>
+                    <div class="animate-item delay-300 mini-card"><i class="fa-solid fa-face-smile text-emerald-500 text-3xl mb-3"></i><strong class="block text-xl">情绪稳定</strong><span class="text-slate-500 text-sm">重复问题也耐心</span></div>
+                    <div class="animate-item delay-400 mini-card"><i class="fa-solid fa-handshake text-amber-500 text-3xl mb-3"></i><strong class="block text-xl">及时跟进</strong><span class="text-slate-500 text-sm">不错过潜在客户</span></div>
+                    <div class="animate-item delay-500 screen-frame col-span-2">
+                        <img src="mira-assets/v2-01.png" alt="Mira 产品截图：全能 AI 客服">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-15">
+            <div class="w-full max-w-6xl text-center">
+                <p class="animate-item text-sm uppercase tracking-[0.28em] text-emerald-500 font-black mb-4">Early Validation</p>
+                <h2 class="animate-item delay-100 text-5xl font-black mb-5">Mira 已经不是一个想法</h2>
+                <p class="animate-item delay-200 text-xl text-slate-500 mb-10">它已经被真实客户和真实付费验证过。</p>
+                <div class="grid grid-cols-2 gap-8 mb-9">
+                    <div class="animate-item delay-200 glass-card p-10">
+                        <div class="text-7xl font-black text-gradient mb-3">40+</div>
+                        <p class="text-2xl font-bold text-slate-700">初期自然成交单量</p>
+                    </div>
+                    <div class="animate-item delay-300 glass-card p-10">
+                        <div class="text-7xl font-black text-gradient-purple mb-3">20</div>
+                        <p class="text-2xl font-bold text-slate-700">单客户试用后复购授权</p>
+                    </div>
+                </div>
+                <div class="animate-item delay-400 inline-flex items-center gap-4 bg-white px-7 py-4 rounded-full shadow-sm border border-slate-100">
+                    <i class="fa-solid fa-chart-line text-emerald-500"></i>
+                    <span class="text-slate-600 font-bold">好玩只是入口，商业价值才是留存。</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-16">
+            <div class="w-full max-w-4xl text-center glass-card p-14 relative">
+                <i class="fa-solid fa-quote-left text-6xl text-blue-100 absolute top-8 left-10"></i>
+                <div class="animate-item hero-logo !w-24 !h-24"><img class="mira-logo" src="mira-assets/mira-avatar.jpeg" alt="Mira 产品图标"></div>
+                <h2 class="animate-item delay-100 text-5xl font-black leading-tight mb-8 relative z-10">
+                    它们都是你，<br>它们又都不是你。
+                </h2>
+                <p class="animate-item delay-200 text-2xl text-slate-600 leading-relaxed mb-8 font-medium">
+                    Mira 替你在赛博世界打工，<br>而真实的你，可以去生活、去爱、去睡个好觉。
+                </p>
+                <div class="animate-item delay-300 w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mx-auto mb-8"></div>
+                <p class="animate-item delay-400 text-2xl font-black text-gradient-purple">今晚，请支持 Mira。</p>
+            </div>
+        </section>
+
+        <div class="absolute bottom-8 left-0 w-full flex justify-between items-center px-12 z-50">
+            <div class="text-slate-400 font-medium text-sm bg-white/55 px-4 py-2 rounded-full backdrop-blur-sm border border-white" id="slide-counter">1 / 16</div>
+            <div class="flex space-x-4">
+                <button id="prev-btn" class="w-12 h-12 rounded-full bg-white text-slate-600 hover:text-blue-500 shadow-md hover:shadow-lg transition-all flex items-center justify-center border border-slate-100 focus:outline-none" aria-label="上一页">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button id="next-btn" class="w-12 h-12 rounded-full bg-white text-slate-600 hover:text-blue-500 shadow-md hover:shadow-lg transition-all flex items-center justify-center border border-slate-100 focus:outline-none" aria-label="下一页">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const counter = document.getElementById('slide-counter');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            let currentSlide = 0;
+
+            function updateSlides() {
+                slides.forEach((slide, index) => {
+                    if (index === currentSlide) {
+                        slide.classList.remove('active');
+                        void slide.offsetWidth;
+                        slide.classList.add('active');
+                        slide.querySelectorAll('video').forEach((video) => {
+                            video.play().catch(() => {});
+                        });
+                    } else {
+                        slide.classList.remove('active');
+                        slide.querySelectorAll('video').forEach((video) => {
+                            video.pause();
+                        });
+                    }
+                });
+                counter.innerText = `${currentSlide + 1} / ${slides.length}`;
+            }
+
+            function nextSlide() {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    updateSlides();
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlides();
+                }
+            }
+
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    prevSlide();
+                } else if (e.key === 'Home') {
+                    currentSlide = 0;
+                    updateSlides();
+                } else if (e.key === 'End') {
+                    currentSlide = slides.length - 1;
+                    updateSlides();
+                }
+            });
+
+            updateSlides();
+        });
+    </script>
+</body>
+</html>

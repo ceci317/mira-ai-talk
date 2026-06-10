@@ -1,0 +1,12 @@
+.DS_Store
+*.docx
+mira-preview/
+mira.backup-before-16slides.html
+6月10日*.mp4
+聊天案例/
+分身图片/
+mira-assets/.DS_Store
+mira-assets/ceci-cutout.previous.png
+mira-assets/ceci-photo-crop.jpg
+mira-assets/persona-carousel/AI*.png
+mira-assets/persona-carousel/*cc.png
